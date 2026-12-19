@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYOTSU NAVI — 共通テスト模試・頻出予想ダッシュボード</title>
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/math.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2 22 20 2 20"></polygon>
+      </svg>
+      KYOTSU NAVI
+    </span>
+    <small>新課程 共通テスト頻出・過去問予想システム</small>
+  </div>
+  <div class="mini">
+    <span class="mini-cd" id="miniCd"></span>
+    <span class="mini-timer" id="miniTimer"><span class="pulse"></span>演習中 <b id="miniClock">00:00:00</b></span>
+    <button class="btn ghost sm" id="themeBtn" type="button">ライト</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ダッシュボード上段: プロフィール・カウントダウン・スコアギャップ -->
+  <section class="dash" aria-label="ダッシュボード">
+    <div class="card" id="dProfile"></div>
+    <div class="card" id="dCount"></div>
+    <div class="card" id="dGap"></div>
+  </section>
+
+  <!-- ダッシュボード下段: 教科別ノルマ・ToDo/要復習・学習時間と弱点分析 -->
+  <section class="dash-b">
+    <div class="card" id="dNorma"></div>
+    <div class="card" id="dTodo"></div>
+    <div class="card" id="dStats"></div>
+  </section>
+
+  <!-- ワークスペース: モード切替・勉強タイマー・共通テスト全教科タブ -->
+  <section id="work">
+    <div class="workbar">
+      <div class="mode" role="group" aria-label="モード切替">
+        <button type="button" id="modeExam" aria-pressed="true">予想問題モード</button>
+        <button type="button" id="modeGuide" aria-pressed="false">頻出傾向・直前まとめ</button>
+      </div>
+      <div class="timer" id="timerBox" aria-label="勉強タイマー">
+        <span class="pulse"></span><span class="small" id="tState">演習中</span>
+        <span class="t-clock" id="tClock">00:00:00</span>
+        <button class="btn sm" id="tPause" type="button">一時停止</button>
+        <button class="btn ghost sm" id="tReset" type="button" title="表示中のストップウォッチを0に戻します（記録は保持）">リセット</button>
+        <span class="dim small" id="tToday"></span>
+      </div>
+      <span class="dim small" id="modeHint"></span>
+    </div>
+
+    <nav class="tabs-wrap" id="subjectTabs" role="tablist" aria-label="共通テスト教科"></nav>
+    <div class="card stage" id="stage"></div>
+  </section>
+</main>
+
+<!-- 共通基盤 -->
+<script src="js/core/ns.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/tex.js"></script>
+<script src="js/app/store.js"></script>
+<script src="js/app/analysis.js"></script>
+
+<!-- 共通テスト単元・出題傾向・予想問題データ -->
+<script src="js/data/units.js"></script>
+<script src="js/data/kokugo.js"></script>
+<script src="js/data/english.js?v=2"></script>
+<script src="js/data/math1a.js"></script>
+<script src="js/data/math2bc.js"></script>
+<script src="js/data/science.js"></script>
+<script src="js/data/social.js"></script>
+<script src="js/data/info1.js"></script>
+
+<!-- アプリ本体 -->
+<script src="js/app/dashboard.js"></script>
+<script src="js/app/exam.js?v=2"></script>
+<script src="js/app/guide.js"></script>
+<script src="js/app/main.js"></script>
+</body>
+</html>
