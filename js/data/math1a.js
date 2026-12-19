@@ -184,6 +184,31 @@ $p : x^2 - 5x + 6 = 0$、$q : x = 2$、$r : xy = 6$ かつ $x + y = 5$。`,
       solution: [
         { t: '期待値の検算テク', m: String.raw`E(X) = 2 \times \frac{3}{5} \times 100 = 120`, n: '1個あたりの赤玉確率 3/5 × 2個 × 100円 ＝ 120円。期待値の線形性で一瞬で検算できる！' }
       ]
+    },
+    {
+      id: 'm1-geo-b1',
+      subject: 'math1a', unit: 'm1-geo', rank: 'B', time: 5,
+      title: '第3問 図形の性質（新課程注目）：方べきの定理と空間図形の断面',
+      source: '2025/2026 数学ⅠA 第3問 2年連続「空間図形」出題傾向',
+      why: '2025年・2026年と2年連続で第3問（必答20点）に空間図形が登場（東進2026分析）。平面の方べきの定理・メネラウスの定理を空間の断面に落とす処理がカギ。',
+      body: String.raw`円の外部の点 $\mathrm{P}$ から円に引いた接線の接点を $\mathrm{T}$ とし、$\mathrm{P}$ を通る直線が円と 2 点 $\mathrm{A}, \mathrm{B}$ で交わっている（$\mathrm{P}, \mathrm{A}, \mathrm{B}$ はこの順に並ぶ）。$\mathrm{PA} = 4$、$\mathrm{AB} = 5$ とする。`,
+      parts: [
+        {
+          label: '(1)', type: 'num',
+          q: String.raw`方べきの定理を用いて、線分 $\mathrm{PT}$ の長さを求めよ。`,
+          answer: 6, answerText: '6',
+          explain: String.raw`$\mathrm{PB} = \mathrm{PA} + \mathrm{AB} = 4 + 5 = 9$。方べきの定理より $\mathrm{PT}^2 = \mathrm{PA} \cdot \mathrm{PB} = 4 \times 9 = 36$。よって $\mathrm{PT} = 6$。`
+        },
+        {
+          label: '(2)', type: 'num',
+          q: String.raw`この円を半径 $r = 5$ の球面の断面（中心 $\mathrm{O}$ から平面までの距離 $d = 3$）とみなすとき、断面円の半径はいくらか。`,
+          answer: 4, answerText: '4',
+          explain: String.raw`球の半径 $r=5$、中心から平面までの距離 $d=3$ より、三平方の定理から断面円の半径は $\sqrt{r^2 - d^2} = \sqrt{25 - 9} = 4$。`
+        }
+      ],
+      solution: [
+        { t: '空間図形は「断面」に切り出す', m: String.raw`\mathrm{PT}^2 = \mathrm{PA}\cdot\mathrm{PB} = 36,\quad r_{\text{断面}} = \sqrt{5^2 - 3^2} = 4`, n: '2025/2026の第3問は球面・多面体の断面を平面図形に帰着させる構成が連続出題されている。' }
+      ]
     }
   ]);
 })();

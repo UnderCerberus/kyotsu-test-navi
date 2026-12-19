@@ -161,6 +161,31 @@
       solution: [
         { t: '直交チェックで面積を即計算', m: String.raw`|\overrightarrow{\mathrm{OA}}|=3,\; |\overrightarrow{\mathrm{OB}}|=3,\; \overrightarrow{\mathrm{OA}}\perp\overrightarrow{\mathrm{OB}} \implies S = \frac{9}{2}`, n: '空間ベクトルは成分計算が最もミスが少ない。' }
       ]
+    },
+    {
+      id: 'm2-cplane-b1',
+      subject: 'math2bc', unit: 'm2-cplane', rank: 'B', time: 5,
+      title: '第7問（新課程選択）複素数平面：極形式・回転とド・モアブルの定理',
+      source: '2025/2026 新課程 数学ⅡBC 第7問（数学C新設）',
+      why: '2025年新課程から数学C「平面上の曲線と複素数平面」が第7問（選択16点）として初登場。極形式と回転の幾何的意味は理系選択者の狙い目単元。',
+      body: String.raw`複素数 $z = 1 + \sqrt{3}\,i$ について考える（$i$ は虚数単位）。`,
+      parts: [
+        {
+          label: '(1)', type: 'num',
+          q: String.raw`絶対値 $|z|$ を求めよ。`,
+          answer: 2, answerText: '2',
+          explain: String.raw`$|z| = \sqrt{1^2 + (\sqrt{3})^2} = \sqrt{4} = 2$。極形式は $z = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)$。`
+        },
+        {
+          label: '(2)', type: 'num',
+          q: String.raw`ド・モアブルの定理を用いて、$z^3$ の実部の値を求めよ。`,
+          answer: -8, answerText: '-8',
+          explain: String.raw`$z^3 = 2^3(\cos\pi + i\sin\pi) = 8(-1 + 0i) = -8$。よって実部は $-8$。`
+        }
+      ],
+      solution: [
+        { t: '極形式→累乗の定石', m: String.raw`z = 2\left(\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}\right) \implies z^3 = 8(\cos\pi + i\sin\pi) = -8`, n: '複素数の積は「絶対値の積・偏角の和」。点 $z$ を原点中心に $\frac{\pi}{3}$ 回転する操作と結びつけておくと図形問題にも即対応できる。' }
+      ]
     }
   ]);
 })();
